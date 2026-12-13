@@ -20,3 +20,5 @@ Every assistant, step by step: https://loadmod.com/install
 - [Report a mistake](https://github.com/loadmod/loadmod/issues/new/choose)
 
 Reviewer agent (optional): checks each full reply before the designer sees it. Claude Code plugin includes it; for Codex, Grok Build, Cursor and npx installs: https://loadmod.com/install#reviewer
+
+Critique on the screen (since 1.3): with a screenshot or a page, critique also returns the screen with each finding boxed and numbered: https://loadmod.com/critique-marked.jpg
