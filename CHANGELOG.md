@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-13
+
+- Fixed: in 1.3.0, `scripts/screenshot.mjs` without `--mark` dropped the input file, so the plain and `--grey` forms failed. The `--mark` arguments are now removed only when `--mark` is given. `tools/check.py` runs all three forms wherever Node and Playwright are installed; the CI has neither, which is why it stayed green.
+
 ## 1.3.0 — 2026-12-13
 
 - Critique on the screen. With a screenshot or a page, `critique` now also hands over the screen with each finding boxed and numbered as in the reply, coloured by severity (red blocker, orange major, blue minor).

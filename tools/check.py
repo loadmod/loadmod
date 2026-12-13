@@ -12,6 +12,7 @@ Needs Python 3.9 or later and nothing else. Exits 1 if anything fails.
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -114,6 +115,17 @@ def check_scripts():
     tmp.unlink()
     run([py, 'reply_length.py', 'nosuch', '-'], 2)
     shot = ROOT / 'skills' / 'loadmod' / 'evals' / 'critique-sales-dashboard' / 'files' / 'dashboard.png'
+    # screenshot.mjs needs Node and Playwright; where both are present, run its three forms.
+    page = ROOT / 'site' / '404.html'
+    probe = subprocess.run(['node', str(ROOT / 'skills' / 'loadmod' / 'scripts' / 'screenshot.mjs'), str(page), str(ROOT / 'tools' / '.shot.png'), '320', '600'], capture_output=True, text=True) if shutil.which('node') else None
+    if probe and 'Not rendered' not in probe.stderr:
+        sm = ['node', 'screenshot.mjs', str(page), str(ROOT / 'tools' / '.shot.png'), '320', '600']
+        run(sm, 0, 'Wrote')
+        run(sm + ['--grey'], 0, 'shot-grey.png')
+        (ROOT / 'tools' / '.m.json').write_text('[{"n": 1, "selector": "h1", "severity": "major"}]')
+        run(sm + ['--mark', str(ROOT / 'tools' / '.m.json')], 0, 'Wrote')
+        for f in ('.shot.png', '.shot-grey.png', '.m.json'):
+            (ROOT / 'tools' / f).unlink(missing_ok=True)
     marks = ROOT / 'tools' / '.marks.json'
     out = ROOT / 'tools' / '.marked.svg'
     marks.write_text('[{"n": 1, "box": [10, 10, 30, 20], "severity": "blocker"}, {"n": 2, "box": [50, 40, 20, 20]}]')
