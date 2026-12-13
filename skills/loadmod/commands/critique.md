@@ -68,6 +68,16 @@ Rate the effect on the user's task. When severity depends on something the mater
 - Say briefly what could not be judged from the material, such as other states, timing or screen-reader behaviour.
 - Shape the result for where it is going. For an executive meeting, lead with the few findings to present and keep the words plain. Do not add hype.
 
+## Marking the findings on the screen
+
+When the design came as a screenshot or a page and you can run scripts, also give the designer the screen with each finding marked and numbered as in the reply. It is what they will show their team.
+
+- **A page** (a file or a URL): give each finding the CSS selector or the visible text of its element, and run `scripts/screenshot.mjs page out.png [width] [height] --mark findings.json`. Fix any finding it reports as unmatched.
+- **A screenshot:** run `scripts/annotate.py shot.png --grid grid.png`, look at the grid and read each element's box off it, in percent. Write `findings.json`, run `scripts/annotate.py shot.png findings.json marked.png`, then look at the result and move any box that misses its element.
+- A box covers the element the finding names, with a little margin, not the region around it. A finding about something the screen does not show, such as a missing state, gets no box.
+- Number the findings in the reply 1, 2, 3 in the same order as the boxes, and name the file in one line.
+- If neither script can run where you are, leave this out without mentioning it.
+
 ## Shape of the reply
 
 - **Length.** A short form fits in about 150 words. A full critique stays under 600 words. Each finding takes two to four lines. Count it with `scripts/reply_length.py`.
@@ -84,6 +94,7 @@ Check these yourself. Fix what fails. They do not appear in the reply.
 - Findings are ranked, most severe first.
 - Nothing was invented.
 - No finding argues with a decision the designer said was fixed.
+- When the screen was marked, every box sits on the element its finding names, and the numbers match the reply.
 
 ## Slop to cut
 

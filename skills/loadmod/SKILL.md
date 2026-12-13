@@ -2,10 +2,10 @@
 name: loadmod
 description: "UX and UI design partner that puts design into the decision from the start: frame the business problem, map flows, structure navigation, cover every state, write interface and marketing copy, lay out screens, spec components, set a visual direction, add purposeful motion, check accessibility, critique designs and build landing pages, without invented facts or decorative slop. Use for any UX or UI design task: a design brief, user flow, information architecture, state matrix, screen blueprint, microcopy, copywriting, layout, component spec, visual direction, micro-interactions, WCAG or colour-contrast check, design critique or landing page, and whenever someone types /loadmod."
 license: MIT
-compatibility: Works with any agent that reads Agent Skills. Optional scripts need Python 3; scripts/screenshot.mjs needs Node.js and Playwright.
+compatibility: Works with any agent that reads Agent Skills. Optional scripts need Python 3; scripts/annotate.py writes PNG with Pillow and SVG without it; scripts/screenshot.mjs needs Node.js and Playwright.
 metadata:
   author: Antonis Melachrinos, Loadmod
-  version: "1.2.0"
+  version: "1.3.0"
   homepage: https://loadmod.com
 ---
 
@@ -33,7 +33,7 @@ The first word after `/loadmod` names the command. Each command has four files: 
 | | `access` | Measured WCAG 2.2 AA findings and fixes that pass |
 | Across both | `copy` | Marketing and product copy in one voice, with lengths checked |
 | | `page` | A landing page with one action, real proof and honest consent |
-| | `critique` | Ranked findings, each tied to an element, a consequence and a fix |
+| | `critique` | Ranked findings, each tied to an element, a consequence and a fix, marked on the screen |
 
 ## Before every command
 
@@ -98,4 +98,4 @@ When the person writes `--teach`, says they are learning, or asks why, add the r
 - `agents/` — the reviewer as a subagent, for Claude Code, Cursor and Grok Build (`.md`) and for Codex (`.toml`), to install when the designer agrees
 - `references/research.md` — the research and test results behind the skill
 - `evals/` — test cases for people developing this skill. Never open them while answering a request.
-- `scripts/` — `reply_length.py` (words against the command's limit), `contrast.py` (WCAG contrast), `readability.py` (reading level for English, sentence lengths for other languages), `copy_lengths.py` (titles, meta, store fields), `motion_lint.py` (motion CSS), `screenshot.mjs` (render a page)
+- `scripts/` — `reply_length.py` (words against the command's limit), `contrast.py` (WCAG contrast), `readability.py` (reading level for English, sentence lengths for other languages), `copy_lengths.py` (titles, meta, store fields), `motion_lint.py` (motion CSS), `screenshot.mjs` (render a page, and mark a critique's findings on it), `annotate.py` (mark a critique's findings on a screenshot)

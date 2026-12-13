@@ -57,7 +57,7 @@ Or just ask in plain language. The skill picks the command. In assistants withou
 
 ### Start with these three
 
-- **`critique`**: show it a screen and say who uses it. You get a verdict, what to fix first, and at most seven findings, each tied to an element with a fix. [See a before and after.](docs/before-after/critique/)
+- **`critique`**: show it a screen and say who uses it. You get a verdict, what to fix first, and at most seven findings, each tied to an element with a fix, and the screen itself with every finding boxed and numbered. [See a before and after.](docs/before-after/critique/)
 - **`frame`**: before anyone designs, a one-page brief that separates the problem from the requested solution.
 - **`states`**: every empty, loading, error and edge state your mockups skipped, with the copy for each.
 
@@ -79,7 +79,7 @@ Or just ask in plain language. The skill picks the command. In assistants withou
 | | `access` | Measured WCAG 2.2 AA findings and fixes that pass |
 | **Across both** | `copy` | Marketing and product copy in one voice, with lengths checked |
 | | `page` | A landing page with one action, real proof and honest consent |
-| | `critique` | Ranked findings, each tied to an element, a consequence and a fix |
+| | `critique` | Ranked findings, each tied to an element, a consequence and a fix, marked on the screen |
 
 ## What makes it different
 
