@@ -30,7 +30,8 @@ if (args.includes('--help') || args.includes('-h')) {
 const grey = args.includes('--grey');
 const mi = args.indexOf('--mark');
 const markFile = mi >= 0 ? args[mi + 1] : null;
-const rest = args.filter((a, i) => a !== '--grey' && i !== mi && i !== mi + 1);
+// Drop --mark and its file only when --mark is there: with mi at -1, mi + 1 would be the input itself.
+const rest = args.filter((a, i) => a !== '--grey' && !(mi >= 0 && (i === mi || i === mi + 1)));
 const [input, output, w = '390', h = '844'] = rest;
 if (!input || !output || (mi >= 0 && !markFile)) {
   console.error(usage);

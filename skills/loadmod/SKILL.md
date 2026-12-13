@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any agent that reads Agent Skills. Optional scripts need Python 3; scripts/annotate.py writes PNG with Pillow and SVG without it; scripts/screenshot.mjs needs Node.js and Playwright.
 metadata:
   author: Antonis Melachrinos, Loadmod
-  version: "1.3.0"
+  version: "1.3.1"
   homepage: https://loadmod.com
 ---
 
