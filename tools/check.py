@@ -113,9 +113,20 @@ def check_scripts():
     run([py, 'reply_length.py', 'frame', str(tmp)], 1, 'OVER')
     tmp.unlink()
     run([py, 'reply_length.py', 'nosuch', '-'], 2)
+    shot = ROOT / 'skills' / 'loadmod' / 'evals' / 'critique-sales-dashboard' / 'files' / 'dashboard.png'
+    marks = ROOT / 'tools' / '.marks.json'
+    out = ROOT / 'tools' / '.marked.svg'
+    marks.write_text('[{"n": 1, "box": [10, 10, 30, 20], "severity": "blocker"}, {"n": 2, "box": [50, 40, 20, 20]}]')
+    run([py, 'annotate.py', str(shot), str(marks), str(out)], 0, 'Wrote')
+    if out.read_text().count('<circle') != 2:
+        fail('annotate.py did not draw one marker per finding')
+    marks.write_text('[{"n": 1, "box": [90, 10, 30, 20]}]')
+    run([py, 'annotate.py', str(shot), str(marks), str(out)], 2, 'outside')
+    for f in (marks, out):
+        f.unlink()
     for c in ('access', 'component', 'copy', 'critique', 'flow', 'frame', 'layout', 'look', 'map', 'motion', 'page', 'screen', 'states', 'words'):
         run([py, 'reply_length.py', '--list'], 0, c + ' ')
-    for s in ('contrast.py', 'readability.py', 'copy_lengths.py', 'motion_lint.py', 'reply_length.py'):
+    for s in ('contrast.py', 'readability.py', 'copy_lengths.py', 'motion_lint.py', 'reply_length.py', 'annotate.py'):
         run([py, s, '--help'], 0)
 
 

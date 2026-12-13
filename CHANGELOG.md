@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12-13
+
+- Critique on the screen. With a screenshot or a page, `critique` now also hands over the screen with each finding boxed and numbered as in the reply, coloured by severity (red blocker, orange major, blue minor).
+  - For a page, `scripts/screenshot.mjs --mark findings.json` finds each element by CSS selector or visible text and boxes it exactly. A finding that matches nothing is reported, never guessed.
+  - For a screenshot, `scripts/annotate.py` first draws a labelled 10% grid to read positions off, then draws the boxes. It writes PNG with Pillow and SVG without it, and refuses a box outside the image.
+  - Numbers that would land on each other move to a free corner of their box, and every number is drawn above every box.
+- In a test on the sales dashboard, all six boxes landed on the element their finding names, including the small card labels; the reply stayed within the 600-word limit.
+
 ## 1.2.0 — 2026-12-09
 
 - Shorter replies. Every command's full reply now has one word limit, about a third lower than before (a landing page 800 words, a critique 600, a state matrix 700, a frame 400). `scripts/reply_length.py` counts a draft against it and lists the longest sections to cut. The skill cuts reasons and repeats first, and never what was asked for, the words users read, a slot or a must-fix. In six test cases that ran longest under 1.1, replies fell from 870–1,390 words to 568–795, all within their limits, and passed 35 of 35 graders after one fix: a state matrix that first cut its error messages to fit now keeps them.
