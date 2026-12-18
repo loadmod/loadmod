@@ -26,7 +26,8 @@ A fix to one command can break another. That is why changes to the shared rules 
 
 Pull requests are welcome. Before you open one:
 
-- Run `python3 tools/check.py`. It checks the skill against the Agent Skills specification, every file path the skill mentions, the scripts, the test cases and the plugin manifests.
+- Install Node.js 22, then from the repository root run `npm install --no-save --package-lock=false playwright@1.66.1` and `npx --no-install playwright install chromium` (on Linux, use `install --with-deps chromium` if system dependencies are missing).
+- Run `python3 tools/check.py`. All three screenshot regression tests are required; missing Node.js, Playwright or Chromium fails the check. It checks the skill against the Agent Skills specification, every file path the skill mentions, the scripts, the test cases and the plugin manifests.
 - If you have Claude Code, run the test cases from `skills/loadmod`: `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold`. These are billed model runs.
 - Keep to the principles in `skills/loadmod/PRINCIPLES.md`. A change that adds craft for its own sake, or lets the skill invent, will not be merged.
 - Write instructions in plain English: short sentences, one idea each, the reason given where it helps.
