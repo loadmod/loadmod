@@ -7,7 +7,8 @@ Checks the skill against the Agent Skills specification, checks that every file
 the skill points to exists, runs the bundled scripts on known inputs, checks the
 test cases in evals/, checks that the plugin manifests agree with the skill, and
 checks that site/loadmod.zip matches the skill.
-Needs Python 3.9 or later and nothing else. Exits 1 if anything fails.
+Needs Python 3.9 or later, Node.js, Playwright and Chromium (see CONTRIBUTING.md).
+Exits 1 if anything fails.
 """
 import json
 import pathlib
@@ -15,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILL = ROOT / 'skills' / 'loadmod'
@@ -90,6 +92,34 @@ def run(args, expect_code=0, expect_text=None):
         fail(f'{" ".join(args)} did not print {expect_text!r}: {r.stdout[-200:]}')
 
 
+def check_screenshots():
+    node = shutil.which('node')
+    if not node:
+        fail('screenshot.mjs regression tests require Node.js')
+        return
+
+    page = ROOT / 'site' / '404.html'
+    with tempfile.TemporaryDirectory(prefix='loadmod-screenshot-') as directory:
+        tmp = pathlib.Path(directory)
+        marks = tmp / 'marks.json'
+        marks.write_text('[{"n": 1, "selector": "h1", "severity": "major"}]')
+        cases = (
+            ('plain', 'plain.png', (), ()),
+            ('--grey', 'colour.png', ('--grey',), ('colour-grey.png',)),
+            ('--mark', 'marked.png', ('--mark', str(marks)), ()),
+        )
+        for name, filename, flags, extra_files in cases:
+            before = len(problems)
+            run([node, 'screenshot.mjs', str(page), str(tmp / filename),
+                 '320', '600', *flags], 0, 'Wrote')
+            for png in (filename, *extra_files):
+                output = tmp / png
+                if not output.is_file() or output.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n':
+                    fail(f'screenshot.mjs ({name}) did not write a PNG: {png}')
+            if len(problems) == before:
+                print(f'PASS screenshot.mjs ({name})')
+
+
 def check_scripts():
     py = sys.executable
     run([py, 'contrast.py', '#6B7280', '#FFFFFF'], 0, '4.83:1')
@@ -115,17 +145,7 @@ def check_scripts():
     tmp.unlink()
     run([py, 'reply_length.py', 'nosuch', '-'], 2)
     shot = ROOT / 'skills' / 'loadmod' / 'evals' / 'critique-sales-dashboard' / 'files' / 'dashboard.png'
-    # screenshot.mjs needs Node and Playwright; where both are present, run its three forms.
-    page = ROOT / 'site' / '404.html'
-    probe = subprocess.run(['node', str(ROOT / 'skills' / 'loadmod' / 'scripts' / 'screenshot.mjs'), str(page), str(ROOT / 'tools' / '.shot.png'), '320', '600'], capture_output=True, text=True) if shutil.which('node') else None
-    if probe and 'Not rendered' not in probe.stderr:
-        sm = ['node', 'screenshot.mjs', str(page), str(ROOT / 'tools' / '.shot.png'), '320', '600']
-        run(sm, 0, 'Wrote')
-        run(sm + ['--grey'], 0, 'shot-grey.png')
-        (ROOT / 'tools' / '.m.json').write_text('[{"n": 1, "selector": "h1", "severity": "major"}]')
-        run(sm + ['--mark', str(ROOT / 'tools' / '.m.json')], 0, 'Wrote')
-        for f in ('.shot.png', '.shot-grey.png', '.m.json'):
-            (ROOT / 'tools' / f).unlink(missing_ok=True)
+    check_screenshots()
     marks = ROOT / 'tools' / '.marks.json'
     out = ROOT / 'tools' / '.marked.svg'
     marks.write_text('[{"n": 1, "box": [10, 10, 30, 20], "severity": "blocker"}, {"n": 2, "box": [50, 40, 20, 20]}]')
