@@ -9,7 +9,7 @@
     {
       "name": "loadmod",
       "source": "./",
-      "description": "Design in the decision, not after it. Fifteen UX and UI commands, tested blind."
+      "description": "Design in the decision, not after it. Eighteen UX, UI and agent commands, tested blind."
     }
   ]
 }

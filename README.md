@@ -61,7 +61,7 @@ Or just ask in plain language. The skill picks the command. In assistants withou
 - **`frame`**: before anyone designs, a one-page brief that separates the problem from the requested solution.
 - **`states`**: every empty, loading, error and edge state your mockups skipped, with the copy for each.
 
-### All fifteen
+### All eighteen
 
 | Layer | Command | What it does |
 |---|---|---|
@@ -77,7 +77,10 @@ Or just ask in plain language. The skill picks the command. In assistants withou
 | | `look` | Two or three named visual directions with contrast-checked palettes and type |
 | | `motion` | Micro-interactions with a job, short timings and a reduced-motion fallback |
 | | `access` | Measured WCAG 2.2 AA findings and fixes that pass |
-| **Across both** | `copy` | Marketing and product copy in one voice, with lengths checked |
+| **Agents: what the machine does for you** | `delegate` | What an AI agent does alone, what waits for a yes and what it never does |
+| | `surface` | Whether an agent answers in a message, a card, a canvas or an existing screen |
+| | `oversee` | How people follow, stop, approve and undo an agent's work, and what it says when it goes wrong |
+| **Across all** | `copy` | Marketing and product copy in one voice, with lengths checked |
 | | `page` | A landing page with one action, real proof and honest consent |
 | | `critique` | Ranked findings, each tied to an element, a consequence and a fix, marked on the screen |
 
@@ -111,7 +114,13 @@ Every command works through the questions a careful designer asks, in the order 
 - Can everyone read it and reach it?
 - Does this motion help someone understand, decide or trust?
 
-**Across both**
+**Agents, the machine at work**
+
+- What may it do alone, what waits for a yes, and what does it never touch?
+- Where does the answer belong: a message, a card, a canvas or a screen that already exists?
+- Can the person stop it, see what really changed, and put it back?
+
+**Across all**
 
 - Does each side understand the other: the person what the machine is doing, the machine what the person meant?
 - Is anything here invented, or harmful to the people who will use it?
@@ -139,12 +148,13 @@ Each command was run on requests it had not seen, with the skill and without it,
 | Critical checks (invention, accessibility, harm) | 83% at first; after fixes, 16 of 18, then 6 of 6 on the last two | 50% |
 | Chosen for design work, not for near misses | 19 of 20 design requests, 0 of 20 near misses | |
 | Replies ranked above the reply without the skill | 33 of 42 | |
+| The three agent commands, six requests, one run each | 47 of 47 checks | 36 of 47 |
 | With a product context file, against without one | 56 of 59 checks | 31 of 59 |
 
 
 ### Run the tests yourself
 
-Eighteen of the test cases ship with the skill, in [`skills/loadmod/evals/`](skills/loadmod/evals/): one per command on a request it had not seen, and four that push toward slop (copying a competitor, fake urgency, keyword stuffing, a blocking intro). With Claude Code, from `skills/loadmod`:
+Twenty-four test cases ship with the skill, in [`skills/loadmod/evals/`](skills/loadmod/evals/): one for every command except `init`, three for the reviewer, and four that push toward slop (copying a competitor, fake urgency, keyword stuffing, a blocking intro). With Claude Code, from `skills/loadmod`:
 
 ```bash
 claude plugin eval . --allow-tools Write,Edit,Bash --scaffold

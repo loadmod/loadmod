@@ -171,7 +171,7 @@ h1 { font-size: clamp(48px, 7.2vw, 112px); line-height: 0.98; letter-spacing: -0
 .cmd-name { margin: 0; font-family: var(--mono); font-size: 20px; }
 .example { display: block; font-size: 13px; line-height: 1.6; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; overflow-wrap: anywhere; }
 .groups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
-.group { flex: 1 1 320px; background: var(--surface); border-radius: var(--radius); padding: 28px 28px 16px; }
+.group { flex: 1 1 440px; min-width: 0; background: var(--surface); border-radius: var(--radius); padding: 28px 28px 16px; }
 /* Disclosure rows: the browser's triangle is replaced by one chevron in a small disc on the right, which turns when the row is open. */
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }

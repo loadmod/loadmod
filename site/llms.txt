@@ -1,6 +1,6 @@
 # Loadmod
 
-> Loadmod is a free, MIT-licensed UX and UI design skill for AI assistants (Claude Code, Codex, Grok Build (formerly Cursor) and others that read Agent Skills). Its fifteen commands make the assistant frame the problem, map the flow, cover every state and get the interface right before anything is decorated, without inventing facts. Made by Antonis Melachrinos.
+> Loadmod is a free, MIT-licensed UX and UI design skill for AI assistants (Claude Code, Codex, Grok Build (formerly Cursor) and others that read Agent Skills). Its eighteen commands make the assistant frame the problem, map the flow, cover every state and get the interface right before anything is decorated, without inventing facts. Three of them (`delegate`, `surface`, `oversee`) are for designing products in which an AI agent acts for people. Made by Antonis Melachrinos.
 
 Install: `npx skills add loadmod/loadmod`
 Claude Code plugin: `/plugin marketplace add loadmod/loadmod`, then `/plugin install loadmod@loadmod`
@@ -9,7 +9,7 @@ Every assistant, step by step: https://loadmod.com/install
 
 ## Docs
 
-- [README](https://github.com/loadmod/loadmod/blob/main/README.md): install, the fifteen commands, how it was tested
+- [README](https://github.com/loadmod/loadmod/blob/main/README.md): install, the eighteen commands, how it was tested
 - [SKILL.md](https://github.com/loadmod/loadmod/blob/main/skills/loadmod/SKILL.md): the skill itself
 - [PRINCIPLES.md](https://github.com/loadmod/loadmod/blob/main/skills/loadmod/PRINCIPLES.md): what UX and UI are, and the principles every command follows
 - [RESEARCH.md](https://github.com/loadmod/loadmod/blob/main/RESEARCH.md): test method, results and limits

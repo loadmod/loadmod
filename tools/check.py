@@ -156,7 +156,7 @@ def check_scripts():
     run([py, 'annotate.py', str(shot), str(marks), str(out)], 2, 'outside')
     for f in (marks, out):
         f.unlink()
-    for c in ('access', 'component', 'copy', 'critique', 'flow', 'frame', 'layout', 'look', 'map', 'motion', 'page', 'screen', 'states', 'words'):
+    for c in ('access', 'component', 'copy', 'critique', 'delegate', 'flow', 'frame', 'layout', 'look', 'map', 'motion', 'oversee', 'page', 'screen', 'states', 'surface', 'words'):
         run([py, 'reply_length.py', '--list'], 0, c + ' ')
     for s in ('contrast.py', 'readability.py', 'copy_lengths.py', 'motion_lint.py', 'reply_length.py', 'annotate.py'):
         run([py, s, '--help'], 0)

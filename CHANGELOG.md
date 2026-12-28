@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 — 2026-12-29
+
+- A new layer, Agents, for designing products in which an AI agent acts for people. Three commands:
+  - `delegate`: what the agent does alone, what waits for a yes and what it never does, action by action, by what can be undone and who feels a mistake.
+  - `surface`: whether an answer belongs in a message, a card, a canvas or a screen the product already has.
+  - `oversee`: how people follow, stop, approve and undo the work of one agent or several, with the words for when it goes wrong.
+- `references/agentic-ux.md`: the evidence behind them, with its limits and sources.
+- `states`, `words` and `critique` now cover agents: work waiting for a yes, part done, stopped midway or not known; no "Done" without what changed; approvals that show the thing being approved.
+- Tested on six requests, one run each, with the skill and without it, graded blind by an AI model. With: 47 of 47 checks, preferred in 5 of 6. Without: 36 of 47. The one loss was `surface` on a bulk price change: it built a new canvas where the product already had a table, and left risky rows included. The instructions were changed after that round, and the second round used requests it had not seen. A few smaller fixes from the second round have not been tested again.
+- The offer to install the reviewer and the `init` line come after the closing decisions, never both, and do not count towards the length.
+
 ## 1.3.1 — 2026-12-13
 
 - Fixed: in 1.3.0, `scripts/screenshot.mjs` without `--mark` dropped the input file, so the plain and `--grey` forms failed. The `--mark` arguments are now removed only when `--mark` is given. `tools/check.py` runs all three forms wherever Node and Playwright are installed; the CI has neither, which is why it stayed green.

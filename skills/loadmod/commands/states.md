@@ -31,6 +31,7 @@ Go through these groups for each screen in your head. Write a row only where the
 | Extremes | Zero · one · very many · very long text · other languages |
 | Interrupted | Session expired · app closed midway · someone else changed the data |
 | Access | Signed out · role without permission |
+| Agent at work, where there is one | Waiting for a yes · part done · stopped midway · unsure · result not known · changed by a person meanwhile |
 
 Each state you write answers three things: what the user sees, what they can do next, and what happened to their work (kept, lost or pending).
 
