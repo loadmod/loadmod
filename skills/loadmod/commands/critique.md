@@ -37,6 +37,8 @@ Look at the design through Don Norman's seven principles. Definitions are in `re
 
 Then look at what the seven do not cover directly: whether the most important thing looks most important, how much the user has to read and remember, consistency, wording, and basic access (contrast, target size, colour as the only cue).
 
+When an AI agent acts for the user, look also at whether an approval shows the thing being approved, whether the user can stop the work and see what stopping leaves behind, whether "done" says what changed and what did not, and whether a long list or an edit is trapped in a chat message.
+
 These are ways of looking. Report what this design gets wrong, in plain words. Do not write one finding per principle, and do not label findings with principle names unless the designer asks for that.
 
 For a multi-step flow, walk it as the user would. At each step ask whether they would know what to do, notice the control, connect it with what they want, and see that it worked.

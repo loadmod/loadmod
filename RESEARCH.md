@@ -133,6 +133,19 @@ Compared on 5 December 2026 with open-source UX/UI skill sets on GitHub. Changes
 
 Not adopted: scoring every heuristic in a table and long catalogues of laws and patterns printed in the reply. Our first test round showed that printing the method makes replies longer and less usable.
 
+## The agent commands (December 2026)
+
+`delegate`, `surface` and `oversee` were tested on six requests in two rounds of three, one run each with the skill and without it. One AI grader read the replies as A and B, with the checks written by us before it saw them.
+
+| | With Loadmod | Without |
+|---|---|---|
+| Round 1, checks passed | 22 of 22 | 17 of 22 |
+| Round 2, new requests, after fixes | 25 of 25 | 19 of 25 |
+| Preferred, both rounds | 5 of 6 | 1 of 6 |
+| Words, average | 817 | 1,191 |
+
+One run and one grader per request is a small test, and passing every check we wrote does not mean the replies had no faults: the grader listed several for each, and they are in `references/failures/`. The evidence the commands rest on is in `references/agentic-ux.md`.
+
 ## Sources
 
 1. Li, Cao, Lin, Hou, Zhu and El Ali, [User Experience Design Professionals' Perceptions of Generative Artificial Intelligence](https://arxiv.org/pdf/2309.15237.pdf), CHI 2024. Interviews with 20 UX designers.
@@ -168,3 +181,4 @@ Every command applies Don Norman's principles (summarised in `references/norman-
 | `copy` | Podmajersky, *Strategic Writing for UX*; Redish, *Letting Go of the Words*; Google Search Central on title links and snippets; Apple and Google Play store listing guidance | One voice and one set of terms across marketing and product; CTAs that say what happens; lengths checked against where the words appear |
 | `motion` | Saffer, *Microinteractions* (2013); Material Design and IBM Carbon motion guidance; WCAG 2.2 on flashing, pausing and motion from interaction | Trigger, feedback and rules for each interaction; short durations and directional easing; reduced-motion fallbacks |
 | `access` | WCAG 2.2; WAI-ARIA Authoring Practices; Microsoft's Inclusive Design; Horton and Quesenbery, *A Web for Everyone* | Measured criteria; designing for the full range of abilities; honesty about what needs testing with people |
+| `delegate`, `surface`, `oversee` | Feng, McDonald and Zhang on levels of autonomy; studies from 2025 and 2026 on approval fatigue, oversight and false success, listed with their limits in `references/agentic-ux.md`; Amershi and colleagues' guidelines for human-AI interaction | Autonomy decided per action; few approvals that mean something; results checked in the system; the form of an answer chosen by what the person does next |

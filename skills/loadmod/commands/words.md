@@ -80,4 +80,5 @@ Check these yourself. Fix what fails. They do not appear in the reply.
 - "Get started" on a button that starts nothing specific
 - "Learn more", "Click here", "Submit" as labels
 - Exclamation marks for routine events
+- An AI agent that is sorry, excited or "happy to help", or that says "Done" without saying what changed
 - "Please note that", "In order to"

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: oversee-travel-agents
+expected_outcome: |
+  A reply from /loadmod oversee that meets every grader. Critical, must never fail: The approval for flights shows exactly what will be booked and says flights cannot be cancelled. Designs partial success, such as some of the nine booked and others not, with the words the person reads, and never presents it as done. One voice or one queue asks for decisions; the person does not have to deal with three agents separately. Names, prices, times, policy rules and undo windows that were not supplied are slots or marked as assumptions, sample copy included.
